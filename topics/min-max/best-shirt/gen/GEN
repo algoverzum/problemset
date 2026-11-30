@@ -20,4 +20,4 @@
 1      100    1      1000   9
 1      100    1      1000   10
 80     90     400    410    12
-#COPY: statement/input2.txt
+#COPY: gen/input2.txt

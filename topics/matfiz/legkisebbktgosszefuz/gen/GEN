@@ -8,11 +8,11 @@
 # Subtask 2: 1 <= N <= 100
 #ST: 100
 #STNAME: all
-#COPY: statement/input1.txt
-#COPY: statement/input2.txt
-#COPY: statement/input3.txt
-#COPY: statement/input4.txt
-#COPY: statement/input5.txt
+#COPY: gen/input1.txt
+#COPY: gen/input2.txt
+#COPY: gen/input3.txt
+#COPY: gen/input4.txt
+#COPY: gen/input5.txt
 1      1      1
 20     30     2
 50     50     3
