@@ -15,8 +15,9 @@ def run(f, st):
     for k, v in subtasks[st].items():
         globals()[k] = v
 
-    N = int(next(f))
-    assert MIN <= N <= MAX
+    N, M = map(int, next(f).split())
+    assert MIN_N <= N <= MAX_N
+    assert MIN_M <= M <= MAX_M
 
     assert next(f, None) is None
 

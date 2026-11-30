@@ -24,7 +24,7 @@ In the first line of the output, write the number of animals that eat only plant
     csiga uborka
     galamb csiga
     foldigiliszta falevel
-    sargarigó mag
+    sargarigo mag
 
 ### Example Output
 

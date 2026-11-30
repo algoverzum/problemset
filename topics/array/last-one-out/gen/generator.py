@@ -9,28 +9,28 @@ from inspect import signature
 usage = """Generator for "last-one-out".
 
 Parameters:
-* A (minimum value)
-* B (maximum value)
+* N (number of children)
+* M (every M-th child leaves)
 * S (seed)
 
 Constraint:
-* %d <= A <= %d
-* %d <= B <= %d
+* %d <= N <= %d
+* %d <= M <= %d
 """ % (
-    MIN,
-    MAX,
-    MIN,
-    MAX,
+    MIN_N,
+    MAX_N,
+    MIN_M,
+    MAX_M,
 )
 
 
-def run(A, B):
+def run(N, M):
     for row in reversed(usage.split("\n")[:-1]):
         if row[0] != "*":
             break
         assert eval(row[2:]), row[2:]
 
-    print(randint(A, B))
+    print(N, M)
 
 
 if __name__ == "__main__":

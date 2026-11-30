@@ -1,4 +1,7 @@
 ---
-- TODO
-- cpp: TODO
-  py: TODO
+- cpp: Simulate the game. Store the numbers of the children still in the circle in a `vector<int>` (initially `1, 2, ..., N`), and remove a child from it when they leave.
+  py: Simulate the game. Store the numbers of the children still in the circle in a list (initially `1, 2, ..., N`), and remove a child from it when they leave.
+- cpp: Keep track of the index `idx` where counting starts (initially `0`). The child counted `M`-th is `M - 1` positions further, and since it is a circle, we have to wrap around to the start, so the index of the leaving child is `(idx + M - 1) % children.size()`.
+  py: Keep track of the index `idx` where counting starts (initially `0`). The child counted `M`-th is `M - 1` positions further, and since it is a circle, we have to wrap around to the start, so the index of the leaving child is `(idx + M - 1) % len(children)`.
+- cpp: Print and remove the child at that index with `children.erase(children.begin() + idx);`. After the removal, the next child moves to position `idx`, so counting can continue from the same index. Repeat this while more than one child is left.
+  py: Print and remove the child at that index with `children.pop(idx)`. After the removal, the next child moves to position `idx`, so counting can continue from the same index. Repeat this while more than one child is left.

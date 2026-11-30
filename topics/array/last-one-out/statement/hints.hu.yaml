@@ -1,4 +1,7 @@
 ---
-- TODO
-- cpp: TODO
-  py: TODO
+- cpp: Szimuláld a játékot! A körben maradt gyerekek sorszámát tárold egy `vector<int>`-ben (kezdetben `1, 2, ..., N`), és ha valaki kiesik, töröld belőle.
+  py: Szimuláld a játékot! A körben maradt gyerekek sorszámát tárold egy listában (kezdetben `1, 2, ..., N`), és ha valaki kiesik, töröld belőle.
+- cpp: Tartsd nyilván, hogy melyik indexnél kezdődik a számolás (`idx`, kezdetben `0`). Az `M`-edikként megszámolt gyerek `M - 1` hellyel később áll, és mivel körben állnak, a végén túllépve az elejére kell visszaugrani, így a kieső gyerek indexe `(idx + M - 1) % children.size()`.
+  py: Tartsd nyilván, hogy melyik indexnél kezdődik a számolás (`idx`, kezdetben `0`). Az `M`-edikként megszámolt gyerek `M - 1` hellyel később áll, és mivel körben állnak, a végén túllépve az elejére kell visszaugrani, így a kieső gyerek indexe `(idx + M - 1) % len(children)`.
+- cpp: Írd ki, majd töröld az ezen az indexen álló gyereket a `children.erase(children.begin() + idx);` utasítással. A törlés után a következő gyerek kerül az `idx` helyre, így a számolás ugyanettől az indextől folytatódhat. Ezt ismételd, amíg egynél több gyerek van a körben.
+  py: Írd ki, majd töröld az ezen az indexen álló gyereket a `children.pop(idx)` utasítással. A törlés után a következő gyerek kerül az `idx` helyre, így a számolás ugyanettől az indextől folytatódhat. Ezt ismételd, amíg egynél több gyerek van a körben.

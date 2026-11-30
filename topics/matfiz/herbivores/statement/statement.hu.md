@@ -24,7 +24,7 @@ A kimenet első sorába a csak növényeket evő állatok számot kell írni, a 
     csiga uborka
     galamb csiga
     foldigiliszta falevel
-    sargarigó mag
+    sargarigo mag
 
 ### Példa kimenet
 

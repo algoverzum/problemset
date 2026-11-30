@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
 # @check-accepted: *
 
-line = input().split()
-n = int(line[0])
-m = int(line[1])
-numbers = []
-for i in range(n):
-    numbers.append(i + 1)
-counting = 0
-while len(numbers) > 1:
-    counting += m
-    counting %= len(numbers)
-    print(numbers[counting], end=" ")
-    numbers.pop(counting)
-print("")
-print(numbers[0])
+n, m = map(int, input().split())
+children = list(range(1, n + 1))
+# index of the child who leaves next (counting starts at children[0])
+idx = 0
+order = []
+while len(children) > 1:
+    idx = (idx + m - 1) % len(children)
+    # after popping, idx already points to the next child in the circle
+    order.append(children.pop(idx))
+print(*order)
+print(children[0])

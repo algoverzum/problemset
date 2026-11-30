@@ -1,21 +1,22 @@
 // @check-accepted: *
 #include <iostream>
+#include <vector>
 using namespace std;
 
 int main() {
     int n, m;
     cin >> n >> m;
-    vector<int> numbers(n);
+    vector<int> children(n);
     for (int i = 0; i < n; i++) {
-        numbers[i] = i + 1;
+        children[i] = i + 1;
     }
-    int counting = 0;
-    while (numbers.size() > 1) {
-        counting += m;
-        counting %= numbers.size();
-        cout << numbers[counting] << " ";
-        numbers.erase(numbers.begin() + counting - 1);
+    // index of the child who leaves next (counting starts at children[0])
+    int idx = 0;
+    while (children.size() > 1) {
+        idx = (idx + m - 1) % children.size();
+        cout << children[idx] << (children.size() > 2 ? " " : "\n");
+        // after erasing, idx already points to the next child in the circle
+        children.erase(children.begin() + idx);
     }
-    cout << "\n";
-    cout << numbers[0] << "\n";
+    cout << children[0] << "\n";
 }
