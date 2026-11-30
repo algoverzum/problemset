@@ -74,22 +74,3 @@ Két év múlva:
 12, 15, 2, 3, 4
 
 Összesen: 36 róka.
-
-### Hint 1
-Tároljuk külön, hogy hány 1 éves, 2 éves, \dots, L éves rókánk van!
-
-### Hint 2
-Minden évben meg kell határozni, hány új róka születik. Mely korcsoportok szaporodnak?
-
-### Hint 3
-Gondold végig, mi történik az életkorokkal egy év elteltével!
-A 2 évesekből 3 évesek lesznek, a 3 évesekből 4 évesek stb.
-
-### Hint 4
-Az L éves rókák a következő évre már nem maradnak életben.
-
-### Hint 5
-Az életkorok természetes sorrendje miatt érdemes olyan adatszerkezetet használni, amelynek elejéről törölni és a végére beszúrni is gyorsan lehet.
-
-### Hint 6
-A született rókák mindig az 1 éves korcsoportba kerülnek.

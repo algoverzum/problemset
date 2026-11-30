@@ -22,15 +22,3 @@ A kimenet egyetlen sort tartalmazzon, benne a $k$ legnagyobb elemet csökkenő s
 A számok közül a három legnagyobb:
 20, 18 és a 15.
 Ezeket kell kiírni csökkenő sorrendben.
-
-### Hint 1
-Nem szükséges az összes számot rendezni.
-
-### Hint 2
-Érdemes mindig nyilvántartani a jelenlegi $k$ legnagyobb elemet.
-
-### Hint 3
-Ha már van $k$ elemünk, és érkezik egy új szám, akkor csak akkor kell vele foglalkoznunk, ha nagyobb a jelenlegi legkisebb kiválasztott elemnél.
-
-### Hint 4
-Melyik prioritási sor adja meg gyorsan a jelenlegi $k$ elem közül a legkisebbet?

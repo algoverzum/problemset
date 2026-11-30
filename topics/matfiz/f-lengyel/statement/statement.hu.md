@@ -53,19 +53,3 @@ $3+4=7$, majd $7\cdot 2=14$
 
 Először: $1+2=3$, majd $3\cdot 4=12$.
 Ezután: $5+12=17$, végül $17-3=14$
-
-### Hint 1
-Ha számot olvasunk, tegyük el későbbre.
-
-### Hint 2
-Ha operátort olvasunk, szükségünk lesz a két legutóbb eltárolt számra.
-
-### Hint 3
-Melyik adatszerkezet tudja hatékonyan kezelni a "legutóbb betett elem legyen az elsőként kivett" működést?
-
-### Hint 4
-Az operátor feldolgozásakor:
-- vegyük ki a legfelső elemet,
-- majd a következőt,
-- végezzük el a műveletet,
-- az eredményt tegyük vissza.

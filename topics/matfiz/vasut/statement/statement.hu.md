@@ -49,16 +49,3 @@ Egyetlen sort kell kiírni:
 **2. példa:** A kimeneti sor $5,4,3,2,1$. Ezt úgy kaphatjuk meg, hogy először betoljuk az összes kocsit a verembe ($1,2,3,4,5$), majd sorban kiemeljük őket. Ekkor a kiemelés sorrendje valóban $5,4,3,2,1$ lesz.
 
 **3. példa** A kimeneti sor $3,4,5,1,2$. Ez nem valósítható meg, mert az 1-es és 2-es kocsi csak akkor kerülhetne a 3-as,4-es,5-ös után, ha előbb kijönnek, de akkor viszont nem jöhetnek a sor végén. Részletesen: először be kell tolnunk 1,2,3-at a verembe, hogy 3 kijöhessen, majd 4-hez tovább kell tolni 4-et, majd 5-höz 5-öt. Ekkor a veremben 1,2 marad, de 1 nem jöhet ki 2 előtt, mert a veremben 2 van felül. Így a sorrend nem állítható elő.
-
-### Hint 1
-A feladat ismert neve: **train sorting** vagy **stack permutation**. 
-A lényeg: a kimeneti sorozatot balról jobbra kell előállítanunk. Mindig két lehetőségünk van: ha a következő kívánt kocsi éppen a bemenet elején van, kivehetjük onnan; ha a verem tetején van, onnan is kivehetjük. Egyéb esetben a bemenetről tolunk a verembe, amíg meg nem jelenik a keresett kocsi. Tehát kell egy verem, pl. stack<int> s;
-
-### Hint 2
-Algoritmus vázlat:
-* Legyen $akt = 1$ (a következő kocsi, amit a bemenetről tolhatunk)!
-* Végigmegyünk a kimeneti sorozaton.
-*  Minden egyes kívánt kocsihoz: Ha a verem tetején éppen ez van $\rightarrow$ pop(). Különben addig tolunk a bemenetről, amíg a kívánt kocsi be nem kerül a verem tetejére (ha közben elfogy a bemenet, akkor lehetetlen).
-        
-### Hint 3
-A bemenet kezdetben $1,2,\dots,N$ sorrendben van, ezért a "következő tolandó kocsi" mindig egy számlálóval nyomon követhető. Nem kell tömböt fenntartanunk a bemenetre, elég egyetlen egész változó ($next\_to\_push$).

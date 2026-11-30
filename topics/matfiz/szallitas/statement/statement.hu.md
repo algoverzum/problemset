@@ -40,15 +40,3 @@ A sor elejétől kezdve legfeljebb 5 tárgyat tudunk elszállítani:
 * 3. kamion: 80
 
 A következő (6.) tárgy súlya 60, ami már egy újabb (4.) kamiont igényelne, de legfeljebb 3 kamionunk van. Így a maximálisan elszállítható tárgyak száma a sor elejétől: 5.
-
-### Hint 1
-Ha $X$ tárgy elszállítható a sor elejétől, akkor minden $Y \le X$ tárgy is biztosan elszállítható. Ez monotonitást biztosít, ami lehetővé teszi a bináris (parametrikus) keresést a darabszámra.
-
-### Hint 2
-Egy feltételezett $X$ érték ellenőrzésekor (a döntési függvényben) elegendő kizárólag a legelső $X$ darab tárgyat vizsgálni a tömb elejétől kezdve.
-
-### Hint 3
-A döntési függvényben egy kamiont mindig addig töltünk balról jobbra haladva, amíg a következő tárgy súlyával együtt sem lépjük túl a kamion $S$ kapacitását. Ha túlglépnénk, új kamiont kell indítanunk.
-
-### Hint 4
-Az eldöntés $O(X)$ időben megválaszolható egyetlen lineáris bejárással (szimulációval). Ezt a függvényt hívjuk meg a bináris keresés minden lépésében, így a teljes algoritmus futásideje $O(N \log N)$ lesz.

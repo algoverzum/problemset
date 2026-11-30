@@ -31,12 +31,3 @@ A kimenet tartalmazza a feladatok nevét a végrehajtás sorrendjében, soronké
 
 ### A példa magyarázata
 A legnagyobb prioritású feladat a C (9), ezt követi az E (7), majd az A (5), B (2) és végül a D (1).
-
-### Hint 1
-A prioritási sor tetején mindig a legnagyobb prioritású elem található.
-
-### Hint 2
-Érdemes egy saját struktúrát létrehozni, amely tárolja a feladat nevét, prioritását és a beolvasás sorszámát.
-
-### Hint 3
-A prioritási sorból addig vegyük ki az elemeket, amíg ki nem ürül. Az egyenlő prioritásúak sorrendjét a beolvasási sorszám dönti el: a kisebb sorszám kerül előbbre. A prioritási sorból addig vegyük ki az elemeket, amíg ki nem ürül.

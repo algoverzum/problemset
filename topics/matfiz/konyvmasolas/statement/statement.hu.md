@@ -38,16 +38,3 @@ A második másoló 90 oldalt kap.
 A legnagyobb terhelés tehát 90.
 
 Nem létezik olyan felosztás, ahol minden másoló legfeljebb 89 oldalt kapna.
-
-### Hint 1
-Tegyük fel, hogy tudjuk a választ! Legyen ez $X$.
-Meg tudjuk mondani, hogy az összes könyv kiosztható-e úgy, hogy senki ne kapjon $X$ oldalnál többet?
-
-### Hint 2
-Haladjunk balról jobbra. Amíg a következő könyv még belefér az aktuális másoló terhelésébe, adjuk neki. Ha már nem fér bele, új másolót kell indítani. Célszerű megírni egy függvényt, amely eldönti, hogy a könyvek kioszthatók-e legfeljebb k másolónak úgy, hogy senki ne kapjon limit oldalnál többet.
-
-### Hint 3
-Ha egy adott $X$ értékkel megoldható a feladat, akkor minden nagyobb értékkel is megoldható.
-
-### Hint 4
-A válaszok monotonak: nem nem nem nem igen igen igen igen ...

@@ -27,12 +27,3 @@ A legjobb stratégia:
 4 + 5 = 9, költség: 9
 6 + 9 = 15, költség: 15
 Az összköltség: 5 + 9 + 15 = 29.
-
-### Hint 1
-Minden lépésben a két legrövidebb kábelt érdemes összekötni.
-
-### Hint 2
-Gondold végig, hogyan lehet gyorsan megtalálni a két legkisebb elemet!
-
-### Hint 3
-Az új kábel hosszát vissza kell helyezni az adatok közé.

@@ -34,15 +34,3 @@ A kapacitás legyen 60. Ekkor az egyik lehetséges felosztás:
 50
 
 Három kamion elegendő. Ha ismerjük a kamionok kapacitását, meg tudjuk mondani, hogy elegendő-e.
-
-### Hint 1
-A prioritási sor tetején mindig a legnagyobb prioritású elem található.
-
-### Hint 2
-A rakományokat sorrendben kell feldolgozni.
-
-### Hint 3
-Mindig addig pakoljunk egy kamionba, amíg még elfér a következő rakomány.
-
-### Hint 4
-A kapacitásra bináris keresést alkalmazhatunk.

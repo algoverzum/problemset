@@ -66,23 +66,3 @@ A kezdő indexek:
 **1, 4, 7, 11**
 
 ezek szerepelnek a második sorban.
-
-### Hint 1
-
-Ez a probléma a klasszikus **"minimális maximum részösszeg"** (minimax partitioning) probléma. Adott N számot K darab csoportra kell osztanunk (egymást követő elemekből), hogy a csoportösszegek maximuma minimális legyen. A megoldás: **paraméteres keresés** (bináris keresés) a maximális terhelésre.
-
-### Hint 2
-
-A bináris keresés alsó határa a legnagyobb egyedi konténer súlya (mert egy kamion legalább egy konténert visz). A felső határa az összes konténer összsúlya (ha mindet egy kamion vinné).
-
-A bináris keresés minden lépésében egy **eldöntési függvényt** (predikátumot) kell meghívnunk, ami megmondja, hogy egy adott $X$ maximális terhelés mellett be lehet-e osztani a konténereket legfeljebb $K$ kamionba.
-
-### Hint 3
-
-Az eldöntési függvény **mohó**: haladjunk balról jobbra, és pakoljuk a konténereket az aktuális kamionba, amíg az összsúly nem haladja meg $X$-et. Ha túllépnénk, indítsunk új kamiont. A végén megnézzük, hogy a felhasznált kamionok száma $\le K$-e.
-
-Ha a mohó $K$-nál több kamiont használ, akkor $X$ túl kicsi (növelni kell). Ha $K$-nál nem többet, akkor $X$ jó (lehet csökkenteni).
-
-### Hint 4
-
-A második kimeneti sor (a kezdő indexek) előállításához a bináris keresés után, a megtalált optimális $X$ értékkel újra le kell futtatnunk a mohó algoritmust, és közben elmenteni az egyes kamionok kezdő indexeit.

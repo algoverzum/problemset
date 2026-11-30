@@ -51,28 +51,3 @@ Az alábbi igényeket választjuk ki:
 * 6. igény: napok $8,9,10$ (1. faház) -- az $5$. igény lefutása után szabad helyre.
 
 Összesen $5$ igényt tudunk teljesíteni.
-
-### Hint 1
-Érdemes saját struktúrát használni az igények tárolására. Gondoljuk végig a klasszikus intervallum-ütemezési feladatot: mi alapján érdemes sorba rendezni az igényeket, ha a legtöbbet szeretnénk elvállalni? (Segítség: a legkorábban véget érő igények hagynak legtöbb helyet a többinek.)
-
-### Hint 2
-Rendezzük az igényeket a felszabadulási napjuk ($t_i + h_i$) szerint növekvő sorrendbe! Így a mohó stratégia elve szerint haladhatunk végig rajtuk: minden igényt elfogadunk, ha van számára szabad faház.
-
-### Hint 3
-Mivel $K$ darab faházunk van, egyszerre több igény is futhat. Nem kell mind a $K$ faház állapotát külön ciklussal ellenőrizni, mert az túl lassú lenne. Elég a faházak felszabadulási napjait egy rendezett adatszerkezetben tárolni.
-
-### Hint 4
-Ha több faház is szabad az igény kezdőnapján, **nem mindegy, melyiket választjuk!** Ne a legkorábban felszabaduló faházat foglaljuk el, hanem azt, amelyik **a legkésőbb szabadult fel, de legkésőbb a kezdőnapon**. A korán felszabaduló faházat érdemes megtartani egy későbbi, de korábban kezdődő igénynek.
-
-Ellenpélda a „legkorábban felszabaduló” választásra ($K = 2$): az igények `1 1`, `1 4`, `6 1`, `3 5`. Ha a `6 1` igény a 2. napon felszabaduló faházat kapja, a `3 5` már nem fér be (eredmény: 3). Ha az 5. napon felszabadulót kapja, mind a 4 igény teljesíthető.
-
-### Hint 5
-Tartsuk nyilván egy listában a már használt faházak felszabadulási napjait, a még érintetlen faházakat pedig egy számlálóval (kezdetben $K$). Mivel az igényeket végnap szerint növekvő sorrendben dolgozzuk fel, az új végnap mindig a lista végére kerül, így a lista magától rendezett marad.
-
-Egy $(t, h)$ igény feldolgozása:
-* Bináris kereséssel keressük meg a lista utolsó olyan elemét, amely legfeljebb $t$ (ez a legkésőbb felszabaduló, de már szabad faház).
-* Ha van ilyen: vegyük ki a listából, tegyük a lista végére a $t + h$ értéket, és növeljük a számlálót.
-* Ha nincs, de van még érintetlen faház: csökkentsük az érintetlen faházak számát, tegyük a lista végére a $t + h$ értéket, és növeljük a számlálót.
-* Különben az igényt elutasítjuk.
-
-

@@ -29,12 +29,3 @@ Lépések:
 * 2 + 3 = 5 → összköltség: 5. (A 2 és a 3 a két legkisebb elem.)
 * 4 + 5 = 9 → összköltség: 14.
 * 6 + 9 = 15 → összköltség: 29.
-
-### Hint 1
-Prioritási sor kell, min-heap. Hogyan kell deklarálni?
-
-### Hint 2
-Melyik metódussal lehet a sorba berakni? Melyikkel kivenni?
-
-### Hint 3
-Mi lesz a ciklus fejrészében a feltétel? A size() adja vissza a prioritási sor elemeinek a számát!
