@@ -1,0 +1,7 @@
+- Be careful, if there is more than one gold medalist, then the second-to-last element of the sorted scores is not necessarily the right answer! Look at the example.
+- Let us solve it in two steps. First, use a loop to find the highest score (the gold medalists' score), let it be called `maxi`.
+- cpp: |
+    Then use a second loop to find the largest among the scores that are different from `maxi`. Let `second = 0` initially (every score is at least 1), and inside the loop: `if (p[i] != maxi && p[i] > second) { second = p[i]; }`
+  py: |
+    Then use a second loop to find the largest among the scores that are different from `maxi`. Let `second = 0` initially (every score is at least 1), and inside the loop: `if p[i] != maxi and p[i] > second: second = p[i]`
+- Can you solve it with a single loop, by keeping track of both the gold and the silver medalist's score at the same time?
