@@ -1,0 +1,7 @@
+- Vigyázat, ha több aranyérmes is van, akkor a sorba rendezett pontszámok közül az utolsó előtti nem feltétlenül jó válasz! Nézd meg a példát.
+- Oldjuk meg két lépésben. Először egy ciklussal keressük meg a legnagyobb pontszámot (az aranyérmesekét), legyen a neve `maxi`.
+- cpp: |
+    Utána egy második ciklussal keressük meg a legnagyobbat azok közül a pontszámok közül, amelyek különböznek `maxi`-tól. Legyen `masodik = 0` kezdetben (minden pontszám legalább 1), és a ciklusban: `if (p[i] != maxi && p[i] > masodik) { masodik = p[i]; }`
+  py: |
+    Utána egy második ciklussal keressük meg a legnagyobbat azok közül a pontszámok közül, amelyek különböznek `maxi`-tól. Legyen `masodik = 0` kezdetben (minden pontszám legalább 1), és a ciklusban: `if p[i] != maxi and p[i] > masodik: masodik = p[i]`
+- Meg tudod oldani egyetlen ciklussal is, ha egyszerre tartod számon az arany- és az ezüstérmes pontszámát?

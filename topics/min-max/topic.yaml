@@ -16,6 +16,8 @@ problems:
     type: REQUIRED
   - problem_id: shortest-word
     type: REQUIRED
+  - problem_id: silver-medal
+    type: REQUIRED
 prerequisites:
   - array
 dependents: []
