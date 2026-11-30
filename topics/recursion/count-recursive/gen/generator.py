@@ -6,16 +6,13 @@ import os
 from random import random, randint, choice, sample, shuffle, seed
 from inspect import signature
 
-usage = (
-    """Generator for "count-recursive".
+usage = """Generator for "count-recursive".
 
 Parameters:
 * S (seed)
 
 Constraint:
-"""
-    % ()
-)
+""" % ()
 
 
 def run():

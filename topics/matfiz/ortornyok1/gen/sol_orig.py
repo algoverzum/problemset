@@ -32,57 +32,46 @@ def generate_assignments(N, forbidden):
 def write_test_case(idx, N, M, forbidden):
     """Teszteset kiírása fájlba"""
     # Bemenet
-    with open(f'input{idx}.txt', 'w') as f:
+    with open(f"input{idx}.txt", "w") as f:
         f.write(f"{N} {M}\n")
         for a, b in forbidden:
             f.write(f"{a} {b}\n")
 
     # Kimenet
     results = generate_assignments(N, forbidden)
-    with open(f'output{idx}.txt', 'w') as f:
-        f.write(str(len(results)) + '\n')
+    with open(f"output{idx}.txt", "w") as f:
+        f.write(str(len(results)) + "\n")
         for subset in results:
             if subset:
-                f.write(' '.join(map(str, subset)) + '\n')
+                f.write(" ".join(map(str, subset)) + "\n")
             else:
-                f.write('\n')  # Üres sor
+                f.write("\n")  # Üres sor
 
 
 # Tesztesetek definiálása
 test_cases = [
     # 1. Minimális
     (1, 0, []),
-
     # 2. N=2, nincs tiltás
     (2, 0, []),
-
     # 3. N=2, egy tiltás
     (2, 1, [(1, 2)]),
-
     # 4. N=3, nincs tiltás
     (3, 0, []),
-
     # 5. N=3, egy tiltás
     (3, 1, [(1, 2)]),
-
     # 6. N=3, lánc
     (3, 2, [(1, 2), (2, 3)]),
-
     # 7. N=3, teljes gráf
     (3, 3, [(1, 2), (2, 3), (1, 3)]),
-
     # 8. N=4, példa
     (4, 2, [(1, 2), (2, 3)]),
-
     # 9. N=4, háromszög
     (4, 3, [(1, 2), (2, 3), (1, 3)]),
-
     # 10. N=5, nincs tiltás
     (5, 0, []),
-
     # 11. N=8, néhány tiltás (nagyobb)
     (8, 6, [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7)]),
-
     # 12. N=15, néhány tiltás (nagyobb)
     (15, 8, [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)]),
 ]

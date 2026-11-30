@@ -13,7 +13,8 @@ a jelenlegi kiválasztottak mellé.
 bool ok(int x) {
     for (int y : current) {
         for (int z : forbidden[y]) {
-            if (z == x) return false;
+            if (z == x)
+                return false;
         }
     }
     return true;
@@ -34,8 +35,7 @@ void backtrack(int idx) {
     if (idx > N) {
         if (current.size() > best.size()) {
             best = current;
-        } 
-        else if (current.size() == best.size()) {
+        } else if (current.size() == best.size()) {
             if (lexicographicallySmaller(current, best)) {
                 best = current;
             }
@@ -80,7 +80,8 @@ int main() {
 
     for (int i = 0; i < (int)best.size(); i++) {
         cout << best[i];
-        if (i + 1 < (int)best.size()) cout << " ";
+        if (i + 1 < (int)best.size())
+            cout << " ";
     }
     cout << "\n";
 

@@ -15,9 +15,7 @@ Parameters:
 
 Constraint:
 * A <= %d
-""" % (
-    MAX,
-)
+""" % (MAX,)
 
 
 def gen4(A):

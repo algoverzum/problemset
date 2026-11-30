@@ -27,7 +27,7 @@ def run(f, st):
 
     max_packages = max(deliveries.values())
     res = 0
-    for (x, y) in deliveries:
+    for x, y in deliveries:
         if deliveries[(x, y)] == max_packages:
             res += 1
     assert res == 1

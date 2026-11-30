@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # @check-accepted: *
 
+
 # Eldönti, hogy a könyvek kioszthatók-e legfeljebb k másolónak úgy,
 # hogy senki ne kapjon limit oldalnál többet.
 def ellenoriz(konyvek, k, limit):

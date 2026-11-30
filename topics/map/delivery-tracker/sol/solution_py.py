@@ -11,7 +11,7 @@ for line in range(n):
 
 max_packages = max(deliveries.values())
 
-for (x, y) in deliveries:
+for x, y in deliveries:
     if deliveries[(x, y)] == max_packages:
         print(x, y, max_packages)
         break

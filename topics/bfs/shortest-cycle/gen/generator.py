@@ -9,7 +9,6 @@ from collections import deque
 from random import random, randint, choice, sample, shuffle, seed
 from inspect import signature
 
-
 usage = """Generator for "shortest-cycle".
 
 Parameters:

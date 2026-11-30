@@ -57,8 +57,8 @@ int main() {
         long long mid = low + (high - low) / 2;
 
         if (check(mid, N, K, a)) {
-            ans = mid; // R=mid lehetséges, elmentjük mint eddigi legkisebb
-                       // hatósugár
+            ans = mid;      // R=mid lehetséges, elmentjük mint eddigi legkisebb
+                            // hatósugár
             high = mid - 1; // Megpróbálunk még kisebb hatósugarat találni
         } else {
             low =

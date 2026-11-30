@@ -32,7 +32,8 @@ class CoffeeMachine:
     def get_status(self):
         """Returns a formatted string with the machine's brand,
         power status (ON/OFF), current water in ml, and coffee level in g.
-        Example: "ABC ON 100ml 5g" if the brand is ABC, the machine is turned on, contains 100 ml of water, and 5 g of coffee."""
+        Example: "ABC ON 100ml 5g" if the brand is ABC, the machine is turned on, contains 100 ml of water, and 5 g of coffee.
+        """
         # Write your code here
 
 

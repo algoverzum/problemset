@@ -14,9 +14,7 @@ Parameters:
 
 Constraint:
 * 1 <= N <= %d
-""" % (
-    MAXN,
-)
+""" % (MAXN,)
 
 
 def run(N):
