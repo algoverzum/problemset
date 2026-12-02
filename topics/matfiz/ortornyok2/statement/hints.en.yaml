@@ -1,33 +1,15 @@
 - |-
-  Again, use three vectors: `forbidden` to store the forbidden pairs (for each tower, a list of towers that conflict with it), and `current` and `best` to store the current and best selections of towers.
-
+  You will again need three vectors (lists in Python): `forbidden` for the forbidden pairs (for each tower, the list of towers that conflict with it), and two for the current and best towers: `current`, `best`.
 - |-
   Before selecting a new tower, check that it does not conflict with any previously selected tower.
-
 - |-
-  Apply **pruning**!
+  Apply the pruning technique!
 
-  If the current partial solution contains $x$ towers, at most $r$ more towers can still be selected, and a solution of size $k$ has already been found, then whenever
-
-  $$x+r < k$$
-
-  this branch cannot produce a better solution and can be pruned.
-
+  If you have selected `x` towers so far in the current partial solution, at most `r` more towers can still be selected, and a solution of size `k` is already known, then `x + r < k` means that no better solution can be found on this branch.
 - |-
-  If
-
-  $$x+r = k,$$
-
-  the branch can still be pruned if even the best solution obtainable from it cannot be lexicographically smaller than the best solution already found. (This is an additional pruning option; the solution below only applies the pruning described in Hint 3 and continues searching in the case of equality.)
-
+  If `x + r = k`, the branch can still be discarded if the best solution obtainable from it cannot be lexicographically smaller than the one already found. (This is an additional pruning option; the solution below uses only the pruning described in Hint 3 and keeps searching in the case of equality.)
 - |-
-  It is useful to write a separate function for lexicographic comparison. For example:
+  For the lexicographic comparison, it is worth writing a separate function! E.g. `bool lexicographicallySmaller(const vector<int> &a, const vector<int> &b) { return a < b; }`
 
-  ```text
-  bool lexicographicallySmaller(const vector<int> &a,
-                                const vector<int> &b) {
-      return a < b;
-  }
-  ```
-
-  The `<` operator for `vector` objects performs lexicographic comparison.
+  The `<` operator of `vector`s compares lexicographically.
+  In Python, no separate function is needed for lexicographic comparison: the `<` operator on two lists (`current < best`) compares lexicographically. When you find a new best solution, save a copy: `best = current[:]`!

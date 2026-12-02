@@ -1,3 +1,64 @@
-\begin{document}
-This is a placeholder pdf file.
-\end{document}
+\section{Feladat II. -- A király őrtornyai}
+
+A király átnézte az összes lehetséges őrbeosztást, és azt szeretné kiválasztani, amelyben a lehető legtöbb toronyban áll őr.
+
+Feladatod meghatározni azt az őrbeosztást,
+
+\begin{itemize}
+    \item amelyben egyetlen tiltott toronypár sem szerepel egyszerre;
+    \item amely a lehető legtöbb tornyot tartalmaz.
+\end{itemize}
+
+Ha több maximum méretű őrbeosztás is létezik, akkor a
+\textbf{lexikografikusan legkisebbet} kell kiírni.
+
+Két őrbeosztás összehasonlításakor a kisebb első eltérő toronyszámot tartalmazó tekintendő lexikografikusan kisebbnek. Ha az egyik a másik prefixe (előtagja), akkor a rövidebb tekintendő kisebbnek.
+
+\subsection*{Bemenet}
+
+A standard input első sorában két egész szám található: $N$ és $M$,
+ahol
+
+\begin{itemize}
+    \item $N$ az őrtornyok száma,
+    \item $M$ a tiltott toronypárok száma.
+\end{itemize}
+
+A következő $M$ sor mindegyike két egész számot tartalmaz: $a$ és $b$, ami azt jelenti, hogy az $a$ és $b$ sorszámú torony egyszerre nem őrizhető. A bemenetre teljesül, hogy $1\leq a,b\leq N$ és $a\neq b$. A tiltás szimmetrikus. Ugyanaz a tiltott pár többször is szerepelhet; az ismétlések nem jelentenek új korlátozást.
+
+\textbf{Korlátok}
+
+\begin{itemize}
+    \item $1 \le N \le 25$
+    \item $0 \le M \le 100$
+\end{itemize}
+
+\subsection*{Kimenet}
+
+Az első sorba írd ki a maximum méretű őrbeosztás méretét!
+
+A második sorba írd ki a kiválasztott tornyok sorszámait növekvő sorrendben.
+
+\subsection*{Példa}
+
+\subsubsection*{Bemenet}
+
+\begin{verbatim}
+6 5
+1 2
+1 4
+2 3
+3 6
+5 6
+\end{verbatim}
+
+\subsubsection*{Kimenet}
+
+\begin{verbatim}
+3
+1 3 5
+\end{verbatim}
+
+\subsection*{Magyarázat}
+
+A példában három toronynál nagyobb érvényes őrbeosztás nem létezik. Háromelemű érvényes őrbeosztásból négy is van: $\{1, 3, 5\}$, $\{2, 4, 5\}$, $\{2, 4, 6\}$ és $\{3, 4, 5\}$. Ezek közül az $\{1, 3, 5\}$ a lexikografikusan legkisebb, ezért ezt kell kiírni.
