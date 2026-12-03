@@ -52,16 +52,31 @@ Then, create the configuration file (`/etc/webhook.yaml `) with the following co
   execute-command: /path/to/planets-problemset/tools/auto_deploy.sh
   response-message: ok
   command-working-directory: /path/to/planets-problemset
+  pass-environment-to-command:
+    - source: payload
+      name: workflow_run.head_sha
+      envname: DEPLOY_SHA
   trigger-rule:
-      match:
-        type: payload-hmac-sha256
-        secret: <your secret>
-        parameter:
-          source: header
-          name: X-Hub-Signature-256
+    and:
+      - match:
+          type: payload-hmac-sha256
+          secret: <your secret>
+          parameter:
+            source: header
+            name: X-Hub-Signature-256
+      - match:
+          type: value
+          value: success
+          parameter: {source: payload, name: workflow_run.conclusion}
+      - match:
+          type: value
+          value: main
+          parameter: {source: payload, name: workflow_run.head_branch}
 
 ```
 `<your secret>` is a pre-shared secret between GitHub and the server that will be used to verify the authenticity of the webhook requests. You can generate a random secret with `openssl rand -base64 32`.
+
+The webhook is triggered by GitHub's workflow run event, so only commits on `main` that passed the `lint` workflow are deployed. The commit is passed to `auto_deploy.sh` in `DEPLOY_SHA`.
 
 Then, create a systemd service to run the webhook server and set its content to be the following:
 
@@ -120,4 +135,4 @@ sudo certbot --nginx -d your-domain.com
 sudo systemctl reload nginx
 ```
 
-The last step is to add the webhook in the GitHub repository settings. See the [GitHub documentation](https://docs.github.com/en/webhooks) for more details. The payload URL should be `https://your-domain.com/webhook/push` and the content type should be `application/json`. The secret should be the same as the one specified in the webhook configuration file on the server.
+The last step is to add the webhook in the GitHub repository settings. See the [GitHub documentation](https://docs.github.com/en/webhooks) for more details. The payload URL should be `https://your-domain.com/webhook/push` and the content type should be `application/json`. The secret should be the same as the one specified in the webhook configuration file on the server. Under "Which events would you like to trigger this webhook?", choose **Let me select individual events** and tick only **Workflow runs**.

@@ -23,3 +23,13 @@ repos:
     hooks:
       - id: yamllint
         args: ['-d {extends: relaxed, rules: {line-length: disable}}', '-s']
+  - repo: local
+    hooks:
+      - id: check-task-names
+        name: check task names are consistent and unique
+        entry: python tools/check_task_names.py
+        language: python
+        additional_dependencies: [pyyaml]
+        files: ^topics/.*task\.yaml$
+        pass_filenames: false
+        verbose: true

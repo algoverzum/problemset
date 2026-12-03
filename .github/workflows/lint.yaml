@@ -30,6 +30,10 @@ jobs:
       - name: Install pre-commit
         run: pip install pre-commit
 
+      # checks the whole repository, as deployment is gated on this workflow
+      - name: Check task names
+        run: pip install pyyaml && python tools/check_task_names.py
+
       - name: Run pre-commit on PR changes
         if: github.event_name == 'pull_request'
         run: pre-commit run --show-diff-on-failure --from-ref ${{ github.event.pull_request.base.sha }} --to-ref ${{ github.event.pull_request.head.sha }}

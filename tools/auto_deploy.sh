@@ -37,7 +37,13 @@ echo "Checking for updates to repository at '$REPO_PATH'..."
 
 OLD_COMMIT=$(git rev-parse HEAD)
 
-if ! git pull >/dev/null; then
+if [ -n "$DEPLOY_SHA" ]; then
+    # set by the webhook: deploy exactly the commit that passed CI
+    if ! git fetch origin >/dev/null || ! git merge --ff-only "$DEPLOY_SHA" >/dev/null; then
+        echo "ERROR: Failed to fast-forward to $DEPLOY_SHA."
+        exit 1
+    fi
+elif ! git pull >/dev/null; then
     echo "ERROR: Failed to pull updates from remote repository."
     exit 1
 fi
