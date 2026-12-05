@@ -1,24 +1,21 @@
-# A     B       S
+# T    N    M    S
 
 # Subtask 1: Examples
 #ST: 0
 #STNAME: examples
 #COPY: statement/input0.txt
 
-# Subtask 2: 1 <= N <= 100
+# Subtask 2: No additional constraints
 #ST: 100
 #STNAME: all
-#COPY: statement/input1.txt
-#COPY: statement/input2.txt
-#COPY: statement/input4.txt
-#COPY: statement/input5.txt
-#COPY: statement/input6.txt
-#COPY: statement/input7.txt
-#COPY: statement/input8.txt
-#COPY: statement/input9.txt
-#COPY: statement/input10.txt
-100000 100000 100    66
-100    100000 100000 7
-100000 100    100000 8
-100000 100000 100000 9
-100000 100000 100000 10
+#COPY: gen/input1.txt
+#COPY: gen/input2.txt
+#COPY: gen/input3.txt
+#COPY: gen/input4.txt
+#COPY: gen/input5.txt
+#COPY: gen/input6.txt
+#COPY: gen/input7.txt
+#COPY: gen/input8.txt
+#COPY: gen/input9.txt
+#COPY: gen/input10.txt
+#COPY: gen/input11.txt
