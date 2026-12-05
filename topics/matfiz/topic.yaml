@@ -146,6 +146,8 @@ problems:
     type: REQUIRED
   - problem_id: ortornyok1
     type: REQUIRED
+  - problem_id: ortornyok2
+    type: REQUIRED
 prerequisites: []
 dependents: []
 visualization:
