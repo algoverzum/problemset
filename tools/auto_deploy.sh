@@ -1,5 +1,22 @@
 #!/usr/bin/env bash
 
+# Everything printed by this script is also appended to a log file.
+LOG_FILE=${AUTO_DEPLOY_LOG:-"$HOME/auto_deploy.log"}
+exec > >(tee -a "$LOG_FILE") 2>&1
+
+LOCK_HELD=0
+cleanup() {
+    local rc=$?
+    if [ "$LOCK_HELD" = 1 ]; then
+        rm -f "$LOCK_FILE"
+    fi
+    echo "[$(date '+%F %T')] Finished with exit code $rc"
+}
+trap cleanup EXIT
+trap 'exit 1' INT TERM
+
+echo "[$(date '+%F %T')] Starting auto_deploy.sh as $(whoami) (PID $$, DEPLOY_SHA='${DEPLOY_SHA:-}')"
+
 REPO_PATH=${1:-$(git rev-parse --show-toplevel)}
 PLANETS_TOOLS_PATH=${PLANETS_TOOLS_PATH:-"$REPO_PATH/../planets/tools/dist"}
 ALGOPRO_CREDENTIAL_PATH=${ALGOPRO_CREDENTIAL_PATH:-"$HOME/algopro-service-account.json"}
@@ -19,7 +36,7 @@ fi
 
 LOCK_FILE="$REPO_PATH/.auto_deploy.lock"
 if ( set -o noclobber; echo "$$" > "$LOCK_FILE" ) 2>/dev/null; then
-    trap 'rm -f "$LOCK_FILE"' EXIT INT TERM
+    LOCK_HELD=1
 else
     if [ -r "$LOCK_FILE" ]; then
         LOCK_PID=$(cat "$LOCK_FILE")
@@ -30,7 +47,7 @@ else
     fi
     echo "Stale lock detected, taking over."
     echo "$$" > "$LOCK_FILE"
-    trap 'rm -f "$LOCK_FILE"' EXIT INT TERM
+    LOCK_HELD=1
 fi
 
 echo "Checking for updates to repository at '$REPO_PATH'..."
@@ -39,7 +56,7 @@ OLD_COMMIT=$(git rev-parse HEAD)
 
 if [ -n "$DEPLOY_SHA" ]; then
     # set by the webhook: deploy exactly the commit that passed CI
-    if ! git fetch origin >/dev/null || ! git merge --ff-only "$DEPLOY_SHA" >/dev/null; then
+    if ! git fetch origin || ! git merge --ff-only "$DEPLOY_SHA"; then
         echo "ERROR: Failed to fast-forward to $DEPLOY_SHA."
         exit 1
     fi
