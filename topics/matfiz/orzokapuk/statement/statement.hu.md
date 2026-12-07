@@ -42,7 +42,7 @@ $$p\_i \\neq p\_{i+1} \\quad \\text{és} \\quad (p\_i \\le p\_{i+1} \\;\\; \\lor
 
 
 
-\*\*Fontos:\*\*
+**Fontos:**
 
 
 
@@ -58,7 +58,7 @@ $$p\_i \\neq p\_{i+1} \\quad \\text{és} \\quad (p\_i \\le p\_{i+1} \\;\\; \\lor
 
 
 
-\## Bemenet
+## Bemenet
 
 
 
@@ -70,7 +70,7 @@ A második sor $N$ darab egész számot tartalmaz.
 
 
 
-\*\*Korlátok:\*\*
+**Korlátok:**
 
 
 
@@ -90,7 +90,7 @@ A második sor $N$ darab egész számot tartalmaz.
 
 
 
-\## Kimenet
+## Kimenet
 
 
 
@@ -110,11 +110,11 @@ Nincs megoldas
 
 
 
-\## Példa
+## Példa
 
 
 
-\### Bemenet
+### Bemenet
 
 
 
@@ -128,7 +128,7 @@ Nincs megoldas
 
 
 
-\### Kimenet
+### Kimenet
 
 
 
@@ -152,15 +152,15 @@ Nincs megoldas
 
 
 
-\## Magyarázat
+## Magyarázat
 
 
 
-A rendezett bemenet: $1, 2, 3, 5$, és $K = 3$. Egy szomszédos pár akkor megengedett, ha növekvő, vagy ha a csökkenés legalább $3$. A $3$-as szám után tehát csak nagyobb szám állhat (a csökkenés legfeljebb $2$ lenne), az $5$-ös után viszont az $1$ és a $2$ is következhet. Ezért például a `2 5 3 1` nem megfelelő, mert az $5 \\to 3$ csökkenés csak $2$.
+A rendezett bemenet: $1, 2, 3, 5$, és $K = 3$. Egy szomszédos pár akkor megengedett, ha növekvő, vagy ha a csökkenés legalább $3$. A $3$-as szám után tehát csak nagyobb szám állhat (a csökkenés legfeljebb $2$ lenne), az $5$-ös után viszont az $1$ és a $2$ is következhet. Ezért például a `2 5 3 1` nem megfelelő, mert az $5 \to 3$ csökkenés csak $2$.
 
 
 
-\## Megjegyzés
+## Megjegyzés
 
 
 
@@ -168,39 +168,4 @@ A feladatot visszalépéses kereséssel (backtracking) oldjuk meg.
 
 
 
-A naiv megoldás minden permutációt előállítana, és csak a végén ellenőrizné ($O(N \\cdot N!)$, $N = 10$ esetén $10! = 3\\,628\\,800$ permutáció), ezért érdemes a \*\*pruning alkalmazása\*\*: a hibás részleges permutációkat azonnal elvetjük.
-
-
-
-\## Hint 1
-
-
-
-A megoldás során építsd fel a permutációt lépésről lépésre, és minden lépésnél ellenőrizd a feltételeket.
-
-
-
-\## Hint 2
-
-
-
-Ha egy részleges permutáció már sérti a szomszédsági feltételt, az ágat azonnal el lehet vetni (pruning).
-
-
-
-\## Hint 3
-
-
-
-A bemenet rendezése segíthet a lexikografikus sorrend biztosításában.
-
-
-
-\## Hint 4
-
-
-
-Az azonos értékű elemek kezelésére figyelj: bár külön indexen szerepelnek, ugyanazt a permutációt adnák többször. Ezért egy rekurziós szinten belül egy adott értéket csak egyszer próbáljunk ki (jegyezzük meg az ezen a szinten utoljára kipróbált értéket). Így nem kell a kész permutációk között utólag keresni a duplikátumokat.
-
-
-
+A naiv megoldás minden permutációt előállítana, és csak a végén ellenőrizné ($O(N \\cdot N!)$, $N = 10$ esetén $10! = 3\\,628\\,800$ permutáció), ezért érdemes a **pruning alkalmazása**: a hibás részleges permutációkat azonnal elvetjük.

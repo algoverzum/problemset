@@ -77,19 +77,3 @@ The sorted input is $1, 2, 3, 5$, and $K = 3$. An adjacent pair is allowed if it
 Solve the problem using backtracking.
 
 A naive solution would generate every permutation and check it only when complete ($O(N \cdot N!)$; for $N = 10$, there are $10! = 3\,628\,800$ permutations), so it is worth applying **pruning**: discard invalid partial permutations immediately.
-
-## Hint 1
-
-Build the permutation step by step, checking the conditions at every step.
-
-## Hint 2
-
-If a partial permutation already violates the adjacency condition, prune the branch immediately.
-
-## Hint 3
-
-Sorting the input can help ensure lexicographic order.
-
-## Hint 4
-
-Take care when handling equal values: although they occur at different indices, they would produce the same permutation multiple times. Therefore, try each distinct value only once at each recursion level (remember the last value tried at that level). This avoids having to search for duplicates among completed permutations.
