@@ -1,4 +1,4 @@
-\# Őrzőkapuk (C++)
+# Őrzőkapuk (C++)
 
 
 
@@ -22,23 +22,23 @@ A siker kulcsa nem az, hogy minden utat kipróbálj, hanem hogy felismerd, mely 
 
 
 
-\- Minden számot pontosan egyszer kell felhasználni.
+- Minden számot pontosan egyszer kell felhasználni.
 
 
 
-\- A permutációban nem állhat két azonos érték egymás mellett.
+- A permutációban nem állhat két azonos érték egymás mellett.
 
 
 
-\- A permutációban minden szomszédos párra igaz kell legyen, hogy az első elem kisebb vagy egyenlő a másodiknál VAGY a különbségük legalább $K$.
+- A permutációban minden szomszédos párra igaz kell legyen, hogy az első elem kisebb vagy egyenlő a másodiknál VAGY a különbségük legalább $K$.
 
 
 
-Formálisan, egy $p\_1, p\_2, \\dots, p\_N$ permutáció akkor elfogadott, ha minden $1 \\le i < N$ esetén:
+Formálisan, egy $p_1, p_2, \dots, p_N$ permutáció akkor elfogadott, ha minden $1 \le i < N$ esetén:
 
 
 
-$$p\_i \\neq p\_{i+1} \\quad \\text{és} \\quad (p\_i \\le p\_{i+1} \\;\\; \\lor \\;\\; |p\_i - p\_{i+1}| \\ge K)$$
+$$p_i \neq p_{i+1} \quad \text{és} \quad (p_i \le p_{i+1} \;\; \lor \;\; |p_i - p_{i+1}| \ge K)$$
 
 
 
@@ -46,15 +46,15 @@ $$p\_i \\neq p\_{i+1} \\quad \\text{és} \\quad (p\_i \\le p\_{i+1} \\;\\; \\lor
 
 
 
-\- Azonos értékű elemek esetén különböző indexű elemeknek számítanak (tehát külön felhasználhatók).
+- Azonos értékű elemek esetén különböző indexű elemeknek számítanak (tehát külön felhasználhatók).
 
 
 
-\- A kimenetben a permutációkat lexikografikusan növekvő sorrendben kell kiírni.
+- A kimenetben a permutációkat lexikografikusan növekvő sorrendben kell kiírni.
 
 
 
-\- A megoldás során azonos permutáció nem szerepelhet többször.
+- A megoldás során azonos permutáció nem szerepelhet többször.
 
 
 
@@ -74,19 +74,19 @@ A második sor $N$ darab egész számot tartalmaz.
 
 
 
-\- $1 \\le N \\le 10$
+- $1 \le N \le 10$
 
 
 
-\- $1 \\le K \\le 100$
+- $1 \le K \le 100$
 
 
 
-\- $1 \\le A\[i] \\le 100$
+- $1 \le A[i] \le 100$
 
 
 
-\- Garantált, hogy a megfelelő permutációk száma legfeljebb $10^5$.
+- Garantált, hogy a megfelelő permutációk száma legfeljebb $10^5$.
 
 
 
@@ -168,4 +168,4 @@ A feladatot visszalépéses kereséssel (backtracking) oldjuk meg.
 
 
 
-A naiv megoldás minden permutációt előállítana, és csak a végén ellenőrizné ($O(N \\cdot N!)$, $N = 10$ esetén $10! = 3\\,628\\,800$ permutáció), ezért érdemes a **pruning alkalmazása**: a hibás részleges permutációkat azonnal elvetjük.
+A naiv megoldás minden permutációt előállítana, és csak a végén ellenőrizné ($O(N \cdot N!)$, $N = 10$ esetén $10! = 3\,628\,800$ permutáció), ezért érdemes a **pruning alkalmazása**: a hibás részleges permutációkat azonnal elvetjük.
