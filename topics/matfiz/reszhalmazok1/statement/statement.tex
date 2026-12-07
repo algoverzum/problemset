@@ -1,0 +1,77 @@
+\section{Adott összegű részhalmazok -- aktuális részösszeggel}
+
+\subsection*{Megjegyzés}
+A következő feladatban a pruning különösen fontos szerepet játszik, mivel a részhalmazok generálása során jelentősen csökkenti a bejárandó állapottér méretét.
+
+\vspace{1cm}
+
+Adott egy $N$ darab pozitív egész számot tartalmazó tömb, valamint egy $T$ célérték. A tömbben ismétlődő elemek is előfordulhatnak.
+
+Feladatod, hogy hatékony visszalépéses kereséssel (backtracking) keresd meg az összes olyan részhalmazt, amelyek elemeinek összege pontosan $T$.
+
+A teljes, metszés nélküli részhalmaz-generálás $2^N$ választást vizsgálhat, ezért a megadott nagy $N$ mellett nem megfelelő megközelítés. Ebben a tananyagban rendezésre, duplikációk kihagyására és metszésekre épülő backtrackinget használunk.
+
+\textbf{Fontos szabályok:}
+\begin{itemize}
+    \item Minden elemet legfeljebb egyszer használhatsz fel egy részhalmazban.
+    \item A részhalmazok elemei mindig \textbf{nemcsökkenő sorrendben} szerepeljenek. (Ismétlődő értékek miatt egy részhalmazban azonos értékek is lehetnek, például \texttt{1 1 6}.)
+    \item Az eredményben a részhalmazokat \textbf{lexikografikus sorrendben} kell kiírni.
+    \item Azonos részhalmaz nem szerepelhet kétszer, még ha az input tartalmaz ismétlődő értékeket is.
+\end{itemize}
+
+
+\subsection*{Az ismétlődő értékek értelmezése}
+A bemenet minden előfordulása legfeljebb egyszer választható ki. Az azonos értékű előfordulások külön felhasználhatók, de két kiválasztás azonos kimeneti megoldásnak számít, ha a kiválasztott értékek és azok darabszámai megegyeznek. Például a két 1-es közül bármelyiket választjuk a 7-es mellé, az \texttt{1 7} sort csak egyszer írjuk ki.
+
+\subsection*{Bemenet}
+
+A standard input első sora egy $N$ egész szám.
+
+A második sor $N$ darab pozitív egész számot tartalmaz.
+
+A harmadik sor a célösszeget, $T$-t tartalmazza.
+
+\textbf{Korlátok:}
+\begin{itemize}
+    \item $1 \le N \le 100$
+    \item $1 \le A[i] \le 50$
+    \item $1 \le T \le 100$
+    \item Garantált, hogy a megoldások száma legfeljebb $10^5$.
+\end{itemize}
+
+\subsection*{Kimenet}
+
+Az összes megfelelő részhalmaz kiírása soronként, elemek szóközzel elválasztva.
+
+Ha nincs megoldás, akkor:
+\begin{verbatim}
+Nincs megoldas
+\end{verbatim}
+szöveget kell kiírni.
+
+\subsection*{Példa}
+
+\subsubsection*{Bemenet}
+\begin{verbatim}
+7
+10 1 2 7 6 1 5
+8
+\end{verbatim}
+
+\subsubsection*{Kimenet}
+\begin{verbatim}
+1 1 6
+1 2 5
+1 7
+2 6
+\end{verbatim}
+
+\subsection*{Megjegyzés a megoldáshoz}
+
+A bemutatott megoldás backtrackinget használ, amelyet a következő metszésekkel és duplikációkezeléssel egészítünk ki:
+
+\begin{itemize}
+    \item Ha az aktuális részösszeg meghaladja $T$-t, az ág nem folytatható.
+    \item A bemenet rendezése után, ha egy elem nagyobb, mint a fennmaradó célösszeg, a további elemek vizsgálata elhagyható.
+    \item Az azonos értékű elemeket egy rekurziós szinten belül ki kell hagyni a duplikációk elkerülésére.
+\end{itemize}

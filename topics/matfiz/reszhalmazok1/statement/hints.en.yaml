@@ -1,0 +1,16 @@
+- |-
+  You need 3 lists for the solution!
+
+  ```text
+  a = sorted(...)   # the input values
+  result = []       # the results
+  current = []      # the current subset
+  ```
+
+  These store the sorted input values, the results, and the elements of the current subset, respectively.
+- |-
+  The key to an efficient solution is a sorted array, traversal in increasing index order, and early pruning of every branch that cannot lead to a valid solution.
+- |-
+  If the sum (`osszeg`) equals $T$, you have found a solution; if it is greater than $T$, prune the branch. You must also prune (and break out of the loop) when the condition `a[j] <= T - osszeg` is false, because sorting ensures that subsequent elements are at least as large.
+- |-
+  Make sure there are no duplicates! At each recursion level, try each distinct value only once: remember the previously tried value (`prev`), and skip the current element if it has the same value.

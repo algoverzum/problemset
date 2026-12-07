@@ -150,6 +150,8 @@ problems:
     type: REQUIRED
   - problem_id: orzokapuk
     type: REQUIRED
+  - problem_id: reszhalmazok1
+    type: REQUIRED
 prerequisites: []
 dependents: []
 visualization:

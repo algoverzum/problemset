@@ -1,0 +1,21 @@
+- |-
+  A megoldáshoz szükség van 3 vectorra, Pythonban listára!
+  ``` text
+  vector<int> a;
+  vector<vector<int>> result;
+  vector<int> current;
+  ```
+
+  ``` text
+  a = sorted(...)   # a beolvasott értékek
+  result = []       # az eredmények
+  current = []      # az aktuális részhalmaz
+  ```
+
+  A beolvasott (rendezett) értékek, az eredmények, és az aktuális részhalmaz elemeinek tárolására.
+- |-
+  A hatékony megoldás kulcsa a rendezett tömb (lista), a növekvő indexek mentén történő bejárás, valamint a korai visszavágás (pruning) alkalmazása minden olyan ágon, amely nem vezethet érvényes megoldáshoz.
+- |-
+  Ha az összeg (`osszeg`) egyenlő $T$-vel, akkor megvan egy megoldás; ha nagyobb $T$-nél, akkor vágunk (pruning). Akkor is vágni kell (és a ciklusból kilépni), ha az `a[j] <= T - osszeg` feltétel hamis, mert a rendezés miatt a további elemek még nagyobbak.
+- |-
+  Arra is figyelni kell, hogy ne legyen benne duplikáció! Egy rekurziós szinten belül egy adott értéket csak egyszer próbáljunk ki: jegyezzük meg az előzőleg kipróbált értéket (`prev`), és ha az aktuális elem ugyanekkora, hagyjuk ki.
