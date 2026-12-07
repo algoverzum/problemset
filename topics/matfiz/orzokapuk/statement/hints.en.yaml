@@ -1,0 +1,8 @@
+- |-
+  Build the permutation step by step, checking the conditions at every step.
+- |-
+  If a partial permutation already violates the adjacency condition, prune the branch immediately.
+- |-
+  Sorting the input can help ensure lexicographic order.
+- |-
+  Take care when handling equal values: although they occur at different indices, they would produce the same permutation multiple times. Therefore, try each distinct value only once at each recursion level (remember the last value tried at that level). This avoids having to search for duplicates among completed permutations.

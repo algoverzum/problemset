@@ -1,0 +1,8 @@
+- |-
+  A megoldás során építsd fel a permutációt lépésről lépésre, és minden lépésnél ellenőrizd a feltételeket.
+- |-
+  Ha egy részleges permutáció már sérti a szomszédsági feltételt, az ágat azonnal el lehet vetni (pruning).
+- |-
+  A bemenet rendezése segíthet a lexikografikus sorrend biztosításában.
+- |-
+  Az azonos értékű elemek kezelésére figyelj: bár külön indexen szerepelnek, ugyanazt a permutációt adnák többször. Ezért egy rekurziós szinten belül egy adott értéket csak egyszer próbáljunk ki (jegyezzük meg az ezen a szinten utoljára kipróbált értéket). Így nem kell a kész permutációk között utólag keresni a duplikátumokat.
