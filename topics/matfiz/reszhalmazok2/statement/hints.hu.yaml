@@ -1,0 +1,16 @@
+- |-
+  Használd a **backtracking** (visszalépéses keresés) algoritmust a részhalmazok előállításához!
+- |-
+  **Rendezd** a tömböt növekvő sorrendbe!
+- |-
+  Alkalmazz **metszést** (pruning) a hatékonyság növelésére:
+
+  - Ha az aktuális részösszeg már meghaladta $T$-t, ne menj tovább ezen az ágon!
+
+  - Ha az aktuális elem nagyobb, mint a maradék célösszeg, a ciklusból is kiléphetsz (rendezés miatt).
+
+  - Az azonos értékű elemeket egy szinten belül hagyd ki, ezzel elkerülve a duplikált részhalmazokat!
+- |-
+  A duplikátumok kiszűréséhez egy rekurziós szinten belül tárold az előzőleg kipróbált értéket! A részhalmazok elemeit mindig növekvő sorrendben add hozzá!
+- |-
+  A lexikografikus sorrend garantálható, ha a tömböt rendezve indítod, és a rekurzió során az elemeket növekvő index szerint vizsgálod.

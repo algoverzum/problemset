@@ -1,0 +1,14 @@
+- |-
+  Use **backtracking** to generate the subsets!
+- |-
+  **Sort** the array in non-decreasing order!
+- |-
+  Apply **pruning** to improve efficiency:
+
+  - If the current partial sum already exceeds $T$, do not continue along this branch!
+  - If the current element is greater than the remaining target sum, you can also break out of the loop (because the array is sorted).
+  - Skip duplicate values at the same recursion level to avoid duplicate subsets!
+- |-
+  To filter out duplicates, keep track of the previously tried value at each recursion level. Always add elements to the subset in non-decreasing order!
+- |-
+  Lexicographic order is guaranteed if you start with a sorted array and consider elements in increasing index order during recursion.

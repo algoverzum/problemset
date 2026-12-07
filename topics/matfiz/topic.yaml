@@ -152,6 +152,8 @@ problems:
     type: REQUIRED
   - problem_id: reszhalmazok1
     type: REQUIRED
+  - problem_id: reszhalmazok2
+    type: REQUIRED
 prerequisites: []
 dependents: []
 visualization:

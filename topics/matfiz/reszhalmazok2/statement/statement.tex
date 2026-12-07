@@ -1,0 +1,73 @@
+\section{Adott összegű részhalmazok -- fennmaradó célösszeggel}
+
+Ez ugyanannak a feladatnak egy másik megfogalmazású megoldása. Az előző változat az aktuális részösszeget, ez a változat a célból még hiányzó összeget viszi tovább. A bemeneti és kimeneti követelmények azonosak; az ismételt feladatleírás a két program önálló használatát segíti.
+
+Adott egy $N$ darab pozitív egész számot tartalmazó tömb, valamint egy $T$ célérték. A tömbben előfordulhatnak ismétlődő elemek is. Feladatod, hogy megtaláld az összes olyan részhalmazt (az elemek sorrendje nem számít), amelyek elemeinek összege pontosan $T$-vel egyenlő.
+
+\textbf{Fontos szabályok:}
+\begin{itemize}
+    \item Minden elemet legfeljebb egyszer használhatsz fel egy részhalmazban.
+    \item A talált részhalmazokat \textbf{nemcsökkenő} sorrendben kell tárolni (azaz minden részhalmaz elemei nemcsökkenő sorrendben legyenek).
+    \item A végeredményben a részhalmazok \textbf{lexikografikusan} (szótári sorrendben) növekvő sorrendben jelenjenek meg.
+    \item A megoldásod ne tartalmazzon duplikált részhalmazokat!
+\end{itemize}
+
+
+\subsection*{Az ismétlődő értékek értelmezése}
+A bemenet minden előfordulása legfeljebb egyszer választható ki. Az azonos értékű előfordulások külön felhasználhatók, de két kiválasztás azonos kimeneti megoldásnak számít, ha a kiválasztott értékek és azok darabszámai megegyeznek. Például a két 1-es közül bármelyiket választjuk a 7-es mellé, az \texttt{1 7} sort csak egyszer írjuk ki.
+
+\subsection*{Bemenet}
+
+A standard input első sorában egy $N$ egész szám található, amely a tömb elemeinek számát jelöli.
+
+A második sorban $N$ darab szóközzel elválasztott pozitív egész szám található (a tömb elemei).
+
+A harmadik sorban egyetlen $T$ egész szám található (a célösszeg).
+
+\textbf{Korlátok:}
+\begin{itemize}
+    \item $1 \le N \le 100$
+    \item $1 \le A[i] \le 50$
+    \item $1 \le T \le 100$
+    \item Garantált, hogy a megoldások száma legfeljebb $10^5$.
+\end{itemize}
+
+\subsection*{Kimenet}
+
+A standard kimenetre írd ki az összes olyan részhalmazt, amelyek összege $T$-vel egyenlő! Minden részhalmazt külön sorba írj, az elemeket szóközzel elválasztva!
+
+Ha nincs egyetlen megfelelő részhalmaz sem, a kimenet egyetlen sort tartalmazzon:
+\begin{verbatim}
+Nincs megoldas
+\end{verbatim}
+
+\subsection*{Példa}
+
+\subsubsection*{Példa bemenet}
+\begin{verbatim}
+7
+10 1 2 7 6 1 5
+8
+\end{verbatim}
+
+\subsubsection*{Példa kimenet}
+\begin{verbatim}
+1 1 6
+1 2 5
+1 7
+2 6
+\end{verbatim}
+
+\subsection*{Magyarázat}
+
+A bemeneti tömb: $[10, 1, 2, 7, 6, 1, 5]$, a célösszeg $T = 8$.
+
+A lehetséges részhalmazok, amelyek összege $8$:
+\begin{itemize}
+    \item $[1, 1, 6]$ (az első és a második 1-es, valamint a 6-os)
+    \item $[1, 2, 5]$ (az egyik 1-es, a 2-es és az 5-ös)
+    \item $[1, 7]$ (az egyik 1-es és a 7-es)
+    \item $[2, 6]$ (a 2-es és a 6-os)
+\end{itemize}
+
+A $[10]$ nem jöhet szóba, mert $10 > 8$. A részhalmazok lexikografikusan növekvő sorrendben jelennek meg. Nincs két egyforma részhalmaz, annak ellenére, hogy két darab 1-es is van a tömbben.
