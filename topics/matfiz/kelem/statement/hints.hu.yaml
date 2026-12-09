@@ -1,0 +1,10 @@
+- |-
+  A feladat megoldható rekurzív visszalépéssel. Egy állapot azt mutatja meg, hogy mely elemeket választottuk ki eddig.
+- |-
+  A permutációval ellentétben itt nem kell minden elemet minden pozícióba kipróbálni, mert a kiválasztás sorrendje nem számít.
+- |-
+  Ha egy elemet kiválasztottunk, akkor a következő lépésben csak a nála nagyobb indexű elemek között kereshetünk.
+- |-
+  Érdemes a bemeneti elemeket először növekvő sorrendbe rendezni. Így a rekurzió során a kombinációk automatikusan lexikografikus sorrendben készülnek el.
+- |-
+  A rekurzió leállási feltétele: ha $K$ elemet választottunk ki, elkészült egy megoldás, ekkor kiírjuk az aktuális kombinációt. A visszalépés során az utoljára kiválasztott elemet törölni kell az aktuális megoldásból, hogy a következő lehetőséget is megvizsgálhassuk.

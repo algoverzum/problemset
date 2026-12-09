@@ -1,0 +1,10 @@
+- |-
+  The problem can be solved using recursive backtracking. A state records which elements have been selected so far.
+- |-
+  Unlike with permutations, you do not need to try every element in every position, because the order of selection does not matter.
+- |-
+  After selecting an element, the next step may consider only elements with a greater index.
+- |-
+  Sort the input elements in increasing order first. This ensures that the combinations are generated automatically in lexicographic order during recursion.
+- |-
+  The stopping condition for the recursion is that $K$ elements have been selected. At that point, a solution is complete, so output the current combination. During backtracking, remove the last selected element from the current solution so that the next possibility can be explored.
