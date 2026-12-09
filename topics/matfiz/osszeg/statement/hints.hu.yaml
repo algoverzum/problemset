@@ -1,0 +1,8 @@
+- |-
+  A kombinációkat továbbra is rekurzívan építjük fel. Viszont egy elem kiválasztása után most nem kötelező a következő elemre lépni, hiszen ugyanazt az elemet ismét felhasználhatjuk.
+- |-
+  Érdemes nyilvántartani az aktuális összeget. Ha az aktuális összeg eléri az $M$ értéket, egy teljes megoldást kaptunk.
+- |-
+  Ha az aktuális összeg nagyobb lesz $M$-nél, az adott ágat nem kell tovább vizsgálni.
+- |-
+  Az ismétlés azért valósul meg, mert a rekurzív hívás ugyanazzal az indexszel is történhet.

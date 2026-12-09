@@ -1,0 +1,8 @@
+- |-
+  Build the combinations recursively as before. However, after selecting an element, you do not have to move on to the next element, because the same element may be used again.
+- |-
+  Keep track of the current sum. When it reaches $M$, you have obtained a complete solution.
+- |-
+  If the current sum exceeds $M$, there is no need to explore that branch further.
+- |-
+  Repetition is possible because the recursive call can use the same index again.
