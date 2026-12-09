@@ -126,6 +126,8 @@ problems:
     type: REQUIRED
   - problem_id: kiralyierdo
     type: REQUIRED
+  - problem_id: varazslotanoncok
+    type: REQUIRED
   - problem_id: feladat-utemezo
     type: REQUIRED
   - problem_id: vasut

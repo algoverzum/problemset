@@ -1,0 +1,13 @@
+hints:
+  - |
+    Think of the spells as a graph! The spells are the vertices and the prerequisite relations are directed edges. The task is really to decide whether a directed graph contains a cycle.
+  - |
+    Use depth-first search (DFS) to traverse the graph! A simple true/false `visited` list is not enough, because you need to distinguish whether a vertex has not been visited yet, is currently on the DFS path, or has been completely processed. So use 3 states in an integer list: WHITE=0, GRAY=1, BLACK=2!
+
+    **C++:** `vector<int> state(n + 1, 0);`
+
+    **Python:** `state = [0] * (n + 1)`
+  - |
+    If an edge leads to a vertex in the `GRAY` state, the DFS has come back to an earlier vertex on the current path, so you have found a cycle. Since the graph is not necessarily connected, the DFS has to be started from every vertex that has not been visited yet.
+  - |
+    **Python only:** In Python the recursion depth is limited to about 1000 calls by default, but on a chain of $N = 100\,000$ vertices the DFS can go 100,000 levels deep. So either raise the limit (`sys.setrecursionlimit()`) and run the program in a thread with a larger stack (`threading.stack_size()`), or implement the DFS without recursion using an explicit stack (a list)! For large inputs it is worth reading the whole input at once: `sys.stdin.buffer.read().split()`.

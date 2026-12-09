@@ -1,0 +1,13 @@
+hints:
+  - |
+    Gondolj a varázslatokra gráfként! A varázslatok lesznek a csúcsok, az előfeltétel-kapcsolatok pedig az irányított élek. A feladat valójában annak eldöntése, hogy egy irányított gráf tartalmaz-e kört.
+  - |
+    A gráf bejárására használj mélységi bejárást (DFS)! Egy egyszerű `visited` (igaz/hamis) lista nem elegendő, mert különbséget kell tenni aközött, hogy egy csúcs: még nem volt meglátogatva, jelenleg a DFS útvonalán található, vagy már teljesen feldolgozott. Így használj 3 állapotot egy egész számokat tartalmazó listában: WHITE=0, GRAY=1, BLACK=2!
+
+    **C++:** `vector<int> state(n + 1, 0);`
+
+    **Python:** `state = [0] * (n + 1)`
+  - |
+    Ha egy él egy `GRAY` állapotú csúcsba vezet, akkor a DFS visszatért egy korábbi csúcshoz, tehát kört találtunk. Mivel a gráf nem biztos, hogy összefüggő, a DFS-t minden még nem látogatott csúcsból el kell indítani.
+  - |
+    **Csak Python:** A Pythonban a rekurzió mélysége alapértelmezés szerint kb. 1000 hívásra korlátozott, egy $N = 100\,000$ csúcsú láncon viszont a DFS 100 000 mélységig is lemehet. Ezért vagy emeld meg a korlátot (`sys.setrecursionlimit()`), és futtasd a programot nagyobb veremmel rendelkező szálban (`threading.stack_size()`), vagy valósítsd meg a DFS-t rekurzió nélkül, egy explicit veremmel (listával)! Nagy bemenet esetén érdemes az egész bemenetet egyszerre beolvasni: `sys.stdin.buffer.read().split()`.
