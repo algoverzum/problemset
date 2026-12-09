@@ -1,0 +1,19 @@
+hints:
+  - |
+    Think of the work phases as a graph! The phases are the vertices and the prerequisites are directed edges. The task is to arrange the vertices of a directed graph in an order where every vertex comes before the vertices that depend on it.
+  - |
+    This is exactly a **topological sort** problem. Use depth-first search (DFS)!
+  - |
+    Put a vertex at the end of the answer once every vertex reachable from it has been processed, i.e. after the recursive calls return.
+
+    **C++:** `order.push_back(u);`
+
+    **Python:** `order.append(u)`
+  - |
+    The resulting order must be reversed, because DFS collects the vertices in finishing order. Since the graph is acyclic, no separate cycle detection is needed.
+
+    **C++:** `reverse(order.begin(), order.end());`
+
+    **Python:** `order.reverse()` or `order[::-1]`. For printing you can use `print(" ".join(map(str, order)))`.
+  - |
+    **Python only:** For a chain-like input (as in the example) the recursion depth becomes $N$, which for $N = 100\,000$ exceeds Python's default recursion limit. Raise the limit (`sys.setrecursionlimit()`, `threading.stack_size()`), or write the DFS with an explicit stack!

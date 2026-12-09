@@ -1,0 +1,19 @@
+hints:
+  - |
+    Gondolj a munkafázisokra gráfként! A munkafázisok lesznek a csúcsok, az előfeltételek pedig az irányított élek. A feladat egy irányított gráf csúcsainak olyan sorrendbe rendezése, amelyben minden csúcs megelőzi azokat, amelyek tőle függenek.
+  - |
+    Ez pontosan egy **topológikus rendezés** feladata. Használj mélységi bejárást (DFS)!
+  - |
+    Egy csúcsot akkor tegyünk a válasz végére, amikor már minden belőle elérhető csúcsot feldolgoztunk, vagyis a rekurzív hívások után.
+
+    **C++:** `order.push_back(u);`
+
+    **Python:** `order.append(u)`
+  - |
+    A kapott sorrendet meg kell fordítani, mert a DFS a csúcsokat befejezési sorrendben gyűjti. Mivel a gráf körmentes, nem kell külön körkeresést végezni.
+
+    **C++:** `reverse(order.begin(), order.end());`
+
+    **Python:** `order.reverse()` vagy `order[::-1]`. A kiíráshoz használhatod a `print(" ".join(map(str, order)))` utasítást.
+  - |
+    **Csak Python:** A láncszerű bemenetnél (mint a példában) a rekurzió mélysége $N$ lesz, ami $N = 100\,000$ esetén túllépi a Python alapértelmezett rekurziós korlátját. Emeld meg a korlátot (`sys.setrecursionlimit()`, `threading.stack_size()`), vagy írd meg a DFS-t explicit veremmel!
