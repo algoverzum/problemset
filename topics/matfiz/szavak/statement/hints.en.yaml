@@ -1,0 +1,10 @@
+- |-
+  When constructing a permutation, keep track of which characters have already been used. Think of the problem as a state-space traversal: a state is the partial word constructed so far. Use a recursive procedure to build the solution.
+- |-
+  When the length of the partial word reaches the length of the original word, you have obtained a complete permutation, which must be output.
+- |-
+  For any position, you can try every character that does not yet appear in the partial solution.
+- |-
+  After the recursive call, restore the state: make the selected character available again so that it can be used in another possibility.
+- |-
+  If you sort the characters beforehand and always consider them from left to right, the generated permutations will appear in lexicographic order.

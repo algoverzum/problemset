@@ -150,6 +150,8 @@ problems:
     type: REQUIRED
   - problem_id: osszeg
     type: REQUIRED
+  - problem_id: szavak
+    type: REQUIRED
   - problem_id: ortornyok1
     type: REQUIRED
   - problem_id: ortornyok2

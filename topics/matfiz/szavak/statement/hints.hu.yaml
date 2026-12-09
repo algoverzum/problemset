@@ -1,0 +1,10 @@
+- |-
+  Egy permutáció elkészítése során mindig azt kell nyilvántartani, hogy mely karaktereket használtuk már fel. Gondoljunk a feladatra állapottér-bejárásként: egy állapot az eddig elkészített részleges szó! A megoldást rekurzív eljárással készítjük el.
+- |-
+  Ha a részleges szó hossza eléri az eredeti szó hosszát, akkor egy teljes permutációt kaptunk, amelyet ki kell írni.
+- |-
+  Egy adott helyre minden olyan karaktert kipróbálhatunk, amely még nem szerepel a részleges megoldásban.
+- |-
+  A rekurzív hívás után vissza kell állítani az állapotot: a kiválasztott karaktert ismét szabaddá kell tenni, hogy másik lehetőségben is felhasználható legyen.
+- |-
+  Ha a karaktereket előzetesen rendezzük, és mindig balról jobbra vizsgáljuk őket, akkor a generált permutációk lexikografikus sorrendben jelennek meg.
