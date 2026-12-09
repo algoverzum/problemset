@@ -1,0 +1,19 @@
+hints:
+  - |
+    Consider the clearings as the vertices of a graph and the paths as its edges! Since the paths are bidirectional, the graph is **undirected**.
+  - |
+    Use depth-first search (DFS) to look for a cycle! Mark with a `visited` list which vertices have already been visited.
+
+    **C++:** `vector<bool> visited(n + 1, false);`
+
+    **Python:** `visited = [False] * (n + 1)`
+  - |
+    Pass the parent of the current vertex to the DFS function along with the vertex itself. If a neighbour has not been visited yet, continue the DFS from it. If a neighbour has already been visited and it is not the parent of the current vertex, you have found a cycle.
+  - |
+    The graph may consist of several connected components, so the DFS has to be started from every vertex that has not been visited yet. Since the paths are bidirectional, each edge must be added to the adjacency lists of both endpoints when reading the input.
+
+    **C++:** `graph[u].push_back(v); graph[v].push_back(u);`
+
+    **Python:** `graph[u].append(v)` and `graph[v].append(u)`
+  - |
+    **Python only:** The depth of the recursive DFS can reach 100,000 here as well, which exceeds Python's default recursion limit (about 1000). Raise the limit (`sys.setrecursionlimit()`, `threading.stack_size()`), or use an explicit stack in which you store the parent along with the vertex!

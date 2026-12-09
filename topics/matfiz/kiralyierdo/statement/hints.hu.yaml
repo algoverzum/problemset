@@ -1,0 +1,19 @@
+hints:
+  - |
+    Tekintsük a tisztásokat a gráf csúcsainak, az ösvényeket pedig a gráf éleinek! Mivel az ösvények kétirányúak, a gráf **irányítatlan**.
+  - |
+    A kör keresésére használjunk mélységi bejárást (DFS)! Egy `visited` lista segítségével jelöljük, hogy mely csúcsokat jártuk már be.
+
+    **C++:** `vector<bool> visited(n + 1, false);`
+
+    **Python:** `visited = [False] * (n + 1)`
+  - |
+    A DFS függvény kapja meg paraméterként az aktuális csúcs mellett annak szülőjét is. Ha egy szomszédot még nem látogattunk meg, folytassuk rajta a DFS-t. Ha egy szomszédot már meglátogattunk, és nem a jelenlegi csúcs szülője, akkor kört találtunk.
+  - |
+    A gráf több összefüggő komponensből is állhat, ezért a DFS-t minden még nem látogatott csúcsból el kell indítani. Mivel az ösvények kétirányúak, beolvasáskor minden élt mindkét csúcs szomszédsági listájához hozzá kell adni.
+
+    **C++:** `graph[u].push_back(v); graph[v].push_back(u);`
+
+    **Python:** `graph[u].append(v)` és `graph[v].append(u)`
+  - |
+    **Csak Python:** A rekurzív DFS mélysége itt is elérheti a 100 000-et, ami meghaladja a Python alapértelmezett rekurziós korlátját (kb. 1000). Emeld meg a korlátot (`sys.setrecursionlimit()`, `threading.stack_size()`), vagy használj explicit vermet, amelyben a csúcs mellett a szülőjét is tárolod!

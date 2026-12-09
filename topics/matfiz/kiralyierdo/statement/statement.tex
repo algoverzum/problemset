@@ -1,0 +1,100 @@
+\section{A királyi erdő ösvényei}
+
+A királyi erdőben $N$ tisztás található, amelyeket kétirányú ösvények kötnek össze. Az erdészek szeretnék felmérni az ösvényhálózatot.
+
+Ha egy kiránduló egy tisztásról elindulva az ösvényeket követve úgy tud visszatérni ugyanarra a tisztásra, hogy közben egyetlen ösvényen sem halad át kétszer, akkor az ösvényhálózat tartalmaz egy kört.
+
+Az erdészek azt szeretnék eldönteni, hogy az ösvényhálózat körmentes-e.
+
+\subsubsection*{Feladat}
+
+Adott $N$ tisztás és $M$ kétirányú ösvény. Írjunk programot, amely eldönti, hogy az ösvényhálózat tartalmaz-e legalább egy kört!
+
+Ha a gráf körmentes, akkor írjuk ki az \texttt{IGEN} szót, ellenkező esetben a \texttt{NEM} szót.
+
+\subsubsection*{Bemenet}
+
+A standard bemenet első sorában két egész szám található:
+
+\[
+N \quad M
+\]
+
+ahol
+
+\begin{itemize}
+    \item $N$ ($1 \le N \le 100\,000$) a tisztások száma,
+    \item $M$ ($0 \le M \le 200\,000$) az ösvények száma.
+\end{itemize}
+
+A következő $M$ sor mindegyike két egész számot tartalmaz:
+
+\[
+u \quad v
+\]
+
+ami azt jelenti, hogy a $u$ és $v$ sorszámú tisztás között kétirányú ösvény található.
+
+A tisztások sorszámozása:
+
+\[
+1,2,\ldots,N.
+\]
+
+\subsubsection*{Kimenet}
+
+Egyetlen sort kell kiírni.
+
+\begin{itemize}
+    \item \texttt{IGEN}, ha az ösvényhálózat körmentes;
+    \item \texttt{NEM}, ha legalább egy kör található benne.
+\end{itemize}
+
+\subsubsection*{Példa}
+
+\textbf{Bemenet}
+
+\begin{verbatim}
+5 4
+1 2
+2 3
+3 4
+4 5
+\end{verbatim}
+
+\textbf{Kimenet}
+
+\begin{verbatim}
+IGEN
+\end{verbatim}
+
+\subsubsection*{Másik példa}
+
+\textbf{Bemenet}
+
+\begin{verbatim}
+5 5
+1 2
+2 3
+3 4
+4 1
+4 5
+\end{verbatim}
+
+\textbf{Kimenet}
+
+\begin{verbatim}
+NEM
+\end{verbatim}
+
+\subsubsection*{Magyarázat}
+
+Az első példában az ösvények egy fát alkotnak, ezért nem létezik kör.
+
+A második példában az
+
+\[
+1 - 2 - 3 - 4 - 1
+\]
+
+útvonal kört alkot, ezért az ösvényhálózat nem körmentes.
