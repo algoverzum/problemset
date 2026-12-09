@@ -1,0 +1,12 @@
+- |-
+  Minden festékesdoboznál két lehetőségünk van: felhasználjuk vagy nem használjuk fel. Ezért a keresési fa minden szintjén egy bináris döntést hozunk.
+- |-
+  A részmegoldásban tároljuk az eddig felhasznált festék összhosszát. Ha az aktuális hossz nagyobb, mint a kerítés hossza, az adott ág nem vezethet megoldáshoz.
+- |-
+  Ha pontosan elértük a kerítés hosszát, az aktuális megoldást eltároljuk legjobbként. Ha a dobozokat sorszám szerint vizsgáljuk, és mindig először azt az ágat járjuk be, amelyben az aktuális dobozt *felhasználjuk*, akkor az azonos darabszámú megoldások közül mindig a lexikografikusan legkisebbet találjuk meg elsőként. Így elég csak a szigorúan kevesebb dobozt használó megoldásokat elfogadni. Pythonban: Ha pontosan elértük a kerítés hosszát, az aktuális megoldást (egy másolatát: `aktualis[:]`) eltároljuk legjobbként.
+- |-
+  Ha a hátralévő festékek összhossza sem elegendő a hiányzó rész befestéséhez, az adott ág szintén elhagyható. A hátralévő összhosszakat (`hatralevo[i]`) érdemes előre, hátulról kiszámolni.
+- |-
+  Ha már van egy megoldásunk, akkor korlátozással (branch and bound) is vághatunk. A hiányzó `hiany` hosszhoz legalább $\lceil \texttt{hiany} / \texttt{maxhossz} \rceil$ doboz kell még, ahol `maxhossz` a hátralévő dobozok közül a leghosszabb. Ha az eddig kiválasztott dobozok számával együtt így sem lehetünk jobbak az eddigi legjobbnál, az ág elhagyható.
+- |-
+  $N = 30$ esetén a keresési fa akár $2^{30}$ levelű is lehet, ami az előző vágásokkal is lassú, ha nincs megoldás. Ezért számoljuk ki előre minden `i` indexre, hogy az `i`, ..., $N-1$ dobozokkal mely hosszak rakhatók ki pontosan! Ezt egy `bitset<1001>` típusú változóban tárolhatjuk: `elerheto[i] = elerheto[i+1] | (elerheto[i+1] << hossz[i])`. Ha a hiányzó hossz bitje 0, az ág biztosan nem vezet megoldáshoz. Pythonban: $N = 30$ esetén a keresési fa akár $2^{30}$ levelű is lehet, ami Pythonban az előző vágásokkal is túl lassú, ha nincs megoldás. Ezért számoljuk ki előre minden `i` indexre, hogy az `i`, ..., $N-1$ dobozokkal mely hosszak rakhatók ki pontosan! Ezt egy egész számban, bitmaszkként tárolhatjuk: `elerheto[i] = elerheto[i+1] | (elerheto[i+1] << hossz[i])`. Ha a hiányzó hossz bitje 0, az ág biztosan nem vezet megoldáshoz.

@@ -1,0 +1,12 @@
+- |-
+  For each can of paint, there are two choices: use it or do not use it. Thus, you make a binary decision at each level of the search tree.
+- |-
+  In the partial solution, store the total length covered by the paint selected so far. If the current length exceeds the length of the fence, that branch cannot lead to a solution.
+- |-
+  When you reach exactly the length of the fence, store the current solution as the best one. If you consider the cans in index order and always first explore the branch that *uses* the current can, you will find the lexicographically smallest solution first among solutions using the same number of cans. It is therefore enough to accept only solutions that use strictly fewer cans. Pythonban: When you reach exactly the length of the fence, store a copy of the current solution (`aktualis[:]`) as the best one.
+- |-
+  If the total length covered by all remaining cans is insufficient to paint the missing section, you can also prune the branch. Precompute the remaining total lengths (`hatralevo[i]`) by working backwards.
+- |-
+  Once you have a solution, you can also prune using branch and bound. To cover the missing length `hiany`, you need at least $\lceil \texttt{hiany} / \texttt{maxhossz} \rceil$ more cans, where `maxhossz` is the greatest length covered by any remaining can. If, even with this bound, the total number of selected cans cannot improve on the best solution so far, prune the branch.
+- |-
+  For $N = 30$, the search tree may have as many as $2^{30}$ leaves, which can be slow even with the previous pruning rules when there is no solution. Therefore, precompute, for each index `i`, which lengths can be formed exactly using cans `i`, ..., $N-1$. You can store this in a variable of type `bitset<1001>`: `elerheto[i] = elerheto[i+1] | (elerheto[i+1] << hossz[i])`. If the bit corresponding to the missing length is 0, the branch definitely cannot lead to a solution. Pythonban: For $N = 30$, the search tree may have as many as $2^{30}$ leaves, which is too slow in Python even with the previous pruning rules when there is no solution. Therefore, precompute, for each index `i`, which lengths can be formed exactly using cans `i`, ..., $N-1$. You can store this as a bitmask in an integer: `elerheto[i] = elerheto[i+1] | (elerheto[i+1] << hossz[i])`. If the bit corresponding to the missing length is 0, the branch definitely cannot lead to a solution.

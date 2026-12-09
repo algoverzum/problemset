@@ -146,6 +146,8 @@ problems:
     type: REQUIRED
   - problem_id: kelem
     type: REQUIRED
+  - problem_id: kerites
+    type: REQUIRED
   - problem_id: ortornyok1
     type: REQUIRED
   - problem_id: ortornyok2

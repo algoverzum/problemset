@@ -1,0 +1,7 @@
+100
+5
+30 piros
+50 feher
+10 zold
+20 fekete
+70 sarga
