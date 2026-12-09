@@ -1,0 +1,6 @@
+- |-
+  A megoldást rekurzív visszalépéssel állíthatjuk elő. Egy részmegoldás az eddig elkészített zárójelsorozat. Egy következő karakter kétféle lehet: nyitózárójel, csukózárójel.
+- |-
+  Nyitózárójelet akkor tehetünk a sorozat végére, ha még nem használtuk fel az összes $N$ darabot. Csukózárójelet csak akkor helyezhetünk el, ha több nyitózárójelet használtunk már fel, mint csukót.
+- |-
+  A rekurzió végén, ha már $2N$ karaktert választottunk, egy helyes zárójelezést kaptunk. $N = 12$ esetén $C_{12} = 208\,012$ megoldást kell kiírni. Pythonban ezért érdemes a kész sorokat egy listába gyűjteni, és a végén egyetlen `print("\n".join(kimenet))` hívással kiírni, mert a sok külön `print()` hívás lassú.

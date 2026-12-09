@@ -1,0 +1,6 @@
+- |-
+  Use recursive backtracking to generate the solutions. A partial solution is the parenthesis sequence constructed so far. There are two possible choices for the next character: an opening parenthesis or a closing parenthesis.
+- |-
+  Append an opening parenthesis only if you have not yet used all $N$ opening parentheses. Append a closing parenthesis only if more opening parentheses than closing parentheses have been used so far.
+- |-
+  At the end of the recursion, once you have chosen $2N$ characters, you have obtained a valid parenthesis sequence. In Python: For $N = 12$, you need to output $C_{12} = 208\,012$ solutions. In Python, it is therefore worth collecting the completed lines in a list and printing them at the end with a single `print("\n".join(kimenet))` call, because many separate `print()` calls are slow.
